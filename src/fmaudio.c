@@ -37,11 +37,11 @@ void FMAudio_VectorInt16_resize(FMAudio_VectorInt16 *vec, const FMAudio_Size new
     free(vec->span.data);
     vec->span.data = new_span.data;
     vec->span.size = new_span.size;
-    vec->size = copy_size;
+    vec->count = copy_size;
 }
 
 void FMAudio_VectorInt16_append(FMAudio_VectorInt16 *vec, const FMAudio_Int16 value) {
-    if (vec->size >= vec->span.size) {
+    if (vec->count >= vec->span.size) {
         if (vec->span.size == 0) {
             vec->span.size = 1;
             FMAudio_SpanInt16_reinit(&vec->span);
@@ -50,8 +50,8 @@ void FMAudio_VectorInt16_append(FMAudio_VectorInt16 *vec, const FMAudio_Int16 va
             FMAudio_VectorInt16_resize(vec, vec->span.size * 2);
         }
     }
-    vec->span.data[vec->size] = value;
-    vec->size++;
+    vec->span.data[vec->count] = value;
+    vec->count++;
 }
 
 void FMAudio_SpanFloat_reinit(FMAudio_SpanFloat *span) {
@@ -92,7 +92,7 @@ int FMAudio_IQSampleInt16_read_from_text_file(FMAudio_IQSampleInt16 *span, FILE 
         current_read_i = !current_read_i;
     }
 
-    if (vec_i.size != vec_q.size) {
+    if (vec_i.count != vec_q.count) {
         error = -1;
     }
 
@@ -104,9 +104,9 @@ int FMAudio_IQSampleInt16_read_from_text_file(FMAudio_IQSampleInt16 *span, FILE 
         return error;
     }
 
-    span->size = vec_i.size;
+    span->size = vec_i.count;
 
-    if (vec_i.size == vec_i.span.size) {
+    if (vec_i.count == vec_i.span.size) {
         span->i = vec_i.span.data;
     }
     else {
@@ -116,7 +116,7 @@ int FMAudio_IQSampleInt16_read_from_text_file(FMAudio_IQSampleInt16 *span, FILE 
         FMAudio_SpanInt16_reinit(&vec_i.span);
     }
 
-    if (vec_q.size == vec_q.span.size) {
+    if (vec_q.count == vec_q.span.size) {
         span->q = vec_q.span.data;
     }
     else {
@@ -140,9 +140,9 @@ void FMAudio_IQSampleInt16_read_from_binary_file(FMAudio_IQSampleInt16 *span, FI
         FMAudio_VectorInt16_append(&vec_q, buffer[1]);
         printf("[info] read I: %hd, Q: %hd\n", buffer[0], buffer[1]);
     } while (!feof(file));
-    span->size = vec_i.size;
+    span->size = vec_i.count;
 
-    if (vec_i.size == vec_i.span.size) {
+    if (vec_i.count == vec_i.span.size) {
         span->i = vec_i.span.data;
     }
     else {
@@ -152,7 +152,7 @@ void FMAudio_IQSampleInt16_read_from_binary_file(FMAudio_IQSampleInt16 *span, FI
         FMAudio_SpanInt16_reinit(&vec_i.span);
     }
 
-    if (vec_q.size == vec_q.span.size) {
+    if (vec_q.count == vec_q.span.size) {
         span->q = vec_q.span.data;
     }
     else {
