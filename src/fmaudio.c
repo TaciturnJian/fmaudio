@@ -181,7 +181,7 @@ float FMAudio_Int16_normalize_to_float(const FMAudio_Int16 value) {
     return (float)value / 32768.0f;
 }
 
-FMAudio_Int16 FMAudio_quantitate_to_int16(const float value) {
+FMAudio_Int16 FMAudio_quantize_to_int16(const float value) {
     if (value >= 1.0f) return 32767;
     if (value <= -1.0f) return -32768;
     return (FMAudio_Int16)(value * 32768.0f);
@@ -193,9 +193,9 @@ void FMAudio_SpanInt16_normalize_to_float(const FMAudio_SpanInt16 *src, float *d
     }
 }
 
-void FMAudio_SpanFloat_quantitate_to_int16(const FMAudio_SpanFloat *src, FMAudio_Int16 *dst) {
+void FMAudio_SpanFloat_quantize_to_int16(const FMAudio_SpanFloat *src, FMAudio_Int16 *dst) {
     for (FMAudio_Size i = 0; i < src->size; i++)
-        dst[i] = FMAudio_quantitate_to_int16(src->data[i]);
+        dst[i] = FMAudio_quantize_to_int16(src->data[i]);
 }
 
 float FMAudio_IQSampleInt16_phase_i(const FMAudio_IQSampleInt16 *span, FMAudio_Size i) {
@@ -427,7 +427,7 @@ void FMAudio_SpanFloat_write_wav_to_file(const FMAudio_SpanFloat *audio, FILE *f
 
     FMAudio_SpanInt16 audio_int16 = {.size = audio->size};
     FMAudio_SpanInt16_reinit(&audio_int16);
-    FMAudio_SpanFloat_quantitate_to_int16(audio, audio_int16.data);
+    FMAudio_SpanFloat_quantize_to_int16(audio, audio_int16.data);
     fwrite(audio_int16.data, sizeof(FMAudio_Int16), audio_int16.size, file);
     audio_int16.size = 0;
     FMAudio_SpanInt16_reinit(&audio_int16);

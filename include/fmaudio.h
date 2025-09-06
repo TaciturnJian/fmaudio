@@ -12,6 +12,10 @@ typedef uint32_t FMAudio_Size;
 #define FMAudio_PI_F ((float)FMAudio_PI)
 #endif//FMAudio_PI
 
+#ifdef __cplusplus
+extern "C" {
+#endif
+
 /**
  * @brief 表示一段连续的16位整数音频样本的视图（span）。
  *
@@ -28,7 +32,6 @@ typedef struct FMAudio_SpanInt16 {
     FMAudio_Int16* data;
     FMAudio_Size size;
 } FMAudio_SpanInt16;
-
 
 /**
  * @brief 重新初始化 FMAudio_SpanInt16，释放原有内存并根据 size 分配新内存。
@@ -147,7 +150,7 @@ float FMAudio_Int16_normalize_to_float(FMAudio_Int16 value);
  * @param value 输入的 float
  * @return 量化后的 16 位整数
  */
-FMAudio_Int16 FMAudio_quantitate_to_int16(float value);
+FMAudio_Int16 FMAudio_quantize_to_int16(float value);
 
 /**
  * @brief 将 FMAudio_SpanInt16 中的所有样本归一化为 float 数组。
@@ -161,7 +164,7 @@ void FMAudio_SpanInt16_normalize_to_float(const FMAudio_SpanInt16* src, float* d
  * @param src 输入的 FMAudio_SpanFloat 指针
  * @param dst 输出的 16 位整数数组指针（需预分配空间）
  */
-void FMAudio_SpanFloat_quantitate_to_int16(const FMAudio_SpanFloat* src, FMAudio_Int16* dst);
+void FMAudio_SpanFloat_quantize_to_int16(const FMAudio_SpanFloat* src, FMAudio_Int16* dst);
 
 /**
  * @brief 获取 IQ 采样（16 位整数）第 i 个样本的瞬时相位。
@@ -345,5 +348,9 @@ void FMAudio_SpanInt16_write_wav_to_file(const FMAudio_SpanInt16* audio, FILE* f
  * @param sampleRate 采样率
  */
 void FMAudio_SpanFloat_write_wav_to_file(const FMAudio_SpanFloat* audio, FILE* file, uint32_t sampleRate);
+
+#ifdef __cplusplus
+    }
+#endif
 
 #endif//INCLUDE_FMAUDIO_H
